@@ -47,7 +47,7 @@ export default function Page() {
   return (
     <div className="max-w-[560px]">
       <div className="flex flex-col gap-4 text-[16px] leading-relaxed text-muted">
-        <p>I&apos;m Sally Chen.</p>
+        <p className="text-ink">I&apos;m Sally Chen.</p>
         <p>
           Born and raised in{" "}
           <span
@@ -67,10 +67,14 @@ export default function Page() {
         </p>
         <p>
           I&apos;m a software engineer interested in full-stack development, AI
-          engineering, and visual design. Outside of work, you can find me at
-          the gym, in a dance class, or in the kitchen.
+          engineering, and visual design. I like to build asethetic products
+          that help people solve problems, learn new things, and improve their
+          productivity.
         </p>
-        <p>Open to full-time roles starting June 2027.</p>
+        <p>
+          Outside of work, you can find me at the gym, in a dance class, or in
+          the kitchen.
+        </p>
       </div>
 
       <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
