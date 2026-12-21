@@ -31,6 +31,11 @@ export const projects: Project[] = [
       "Built during my internship at Computer and Information Management Division, Office of Academic Affairs at NTU.",
     ],
     stack: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+    cover: {
+      src: "/covers/futureclassroom-dashboard.mp4",
+      still: "/covers/futureclassroom-dashboard-still.jpg",
+      alt: "The NTU Classroom Interaction Analytics dashboard on a laptop, showing a class status breakdown, peak and lowest activity periods, a chart of student activity over the lecture and a classroom seating map",
+    },
     palette: {
       base: "#5f8fd0",
       blobs: [
@@ -129,6 +134,10 @@ export const projects: Project[] = [
         href: "https://github.com/yuting1008/cosign",
       },
     ],
+    cover: {
+      src: "/covers/cosign-learn-centered.png",
+      alt: "Cosign in a browser, showing the Learn page with a First words lesson to continue and lessons for Family and Mealtime",
+    },
     palette: {
       base: "#4b9e86",
       blobs: [
@@ -173,7 +182,7 @@ export function findProject(section: Project["section"], slug: string) {
     (project) =>
       project.section === section &&
       project.slug === slug &&
-      !project.confidential
+      !project.confidential,
   );
 }
 

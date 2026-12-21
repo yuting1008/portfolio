@@ -42,10 +42,9 @@ export default function RootLayout({
               <div className="flex items-center justify-between py-5 md:py-6">
                 <Link
                   href="/"
-                  aria-label="Sally Chen, home"
-                  className="grain relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#5fd0c0_0%,#3352d6_55%,#8a5cf0_100%)] font-display text-[12px] text-white transition-[filter] hover:brightness-110"
+                  className="text-[15px] text-muted transition-colors hover:text-ink"
                 >
-                  <span className="relative z-10">SC</span>
+                  Sally Chen
                 </Link>
                 <ThemeToggle />
               </div>
