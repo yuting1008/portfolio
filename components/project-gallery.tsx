@@ -20,7 +20,7 @@ function Caption({ project }: { project: Project }) {
 
 export default function ProjectGallery({ projects }: { projects: Project[] }) {
   return (
-    <ul className="flex flex-col gap-12 md:gap-16">
+    <ul className="grid grid-cols-1 gap-12 md:gap-16 xl:grid-cols-2 xl:gap-x-5 xl:gap-y-12">
       {projects.map((project) => (
         <li key={project.slug}>
           {project.confidential ? (

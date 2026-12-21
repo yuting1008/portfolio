@@ -53,7 +53,7 @@ export default function ProjectVisual({
               aria-hidden
             />
           )}
-          <h2 className="font-display text-[clamp(1.75rem,4.6vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.025em] text-balance">
+          <h2 className="font-display text-[clamp(1.75rem,4.6vw,3.5rem)] xl:text-[clamp(1.75rem,2.6vw,2.75rem)] leading-[1.05] font-medium tracking-[-0.025em] text-balance">
             {project.title}
           </h2>
         </div>
