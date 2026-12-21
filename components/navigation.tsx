@@ -13,7 +13,7 @@ export default function Navigation() {
   const section = `/${usePathname().split("/")[1]}`;
 
   return (
-    <nav className="mb-10 md:sticky md:top-8 md:mb-0 md:self-start">
+    <nav className="mb-10 md:sticky md:top-40 md:mb-0 md:self-start">
       <ul className="flex gap-5 text-[15px] md:flex-col md:gap-2">
         {links.map((link) => {
           const active = link.match.includes(section);

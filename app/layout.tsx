@@ -37,8 +37,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-            <header className="col-span-full flex items-center justify-between pt-6 pb-8 md:pt-8 md:pb-24">
+          <header className="sticky top-0 z-40 bg-paper/70 backdrop-blur-md backdrop-saturate-150">
+            <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 md:px-8 md:py-6">
               <Link
                 href="/"
                 className="text-[15px] text-muted transition-colors hover:text-ink"
@@ -46,7 +46,9 @@ export default function RootLayout({
                 Sally Chen
               </Link>
               <ThemeToggle />
-            </header>
+            </div>
+          </header>
+          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 pt-4 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 md:pt-20 lg:grid-cols-[220px_minmax(0,1fr)]">
             <Navigation />
             <main className="min-w-0 pb-24">{children}</main>
           </div>
