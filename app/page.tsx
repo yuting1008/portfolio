@@ -67,7 +67,7 @@ export default function Page() {
         </p>
         <p>
           I&apos;m a software engineer interested in full-stack development, AI
-          engineering, and visual design. I like to build asethetic products
+          engineering, and visual design. I like to build aesthetic products
           that help people solve problems, learn new things, and improve their
           productivity.
         </p>
