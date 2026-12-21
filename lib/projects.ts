@@ -28,10 +28,9 @@ export const projects: Project[] = [
     summary:
       "A course analysis dashboard at National Taiwan University that presents AI analysis results to students and professors.",
     details: [
-      "Built as a responsive web app with React, TypeScript and Tailwind CSS that visualizes AI analysis in real time.",
-      "Used by 160+ students and professors across 4 university courses.",
+      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs at NTU.",
     ],
-    stack: ["React", "TypeScript", "Tailwind CSS"],
+    stack: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
     palette: {
       base: "#5f8fd0",
       blobs: [
@@ -50,10 +49,9 @@ export const projects: Project[] = [
     summary:
       "An AI chatbot that answers frequently asked questions about FutureClassroom.",
     details: [
-      "A full-stack chatbot service that uses Gemini File Search and the Gemini API to answer questions with retrieval-augmented generation (RAG).",
-      "Comes with a Next.js admin dashboard for tracking system metrics and auditing chat logs.",
+      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs at NTU.",
     ],
-    stack: ["Gemini API", "Gemini File Search", "Next.js"],
+    stack: ["Python", "TypeScript", "React", "Vite", "Tailwind CSS"],
     cover: {
       src: "/covers/futureclassroom-chatbot-chat.mp4",
       still: "/covers/futureclassroom-chatbot-chat-still.jpg",
