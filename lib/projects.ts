@@ -54,6 +54,11 @@ export const projects: Project[] = [
       "Comes with a Next.js admin dashboard for tracking system metrics and auditing chat logs.",
     ],
     stack: ["Gemini API", "Gemini File Search", "Next.js"],
+    cover: {
+      src: "/covers/futureclassroom-chatbot-chat.mp4",
+      still: "/covers/futureclassroom-chatbot-chat-still.jpg",
+      alt: "A chat with the FutureClassroom squirrel assistant: asked how to connect the projector, it says to plug both the HDMI and USB cables from the wireless projection transmitter into your laptop",
+    },
     palette: {
       base: "#8379d4",
       blobs: [
