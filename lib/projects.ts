@@ -28,7 +28,7 @@ export const projects: Project[] = [
     summary:
       "A course analysis dashboard at National Taiwan University that presents AI analysis results to students and professors.",
     details: [
-      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs at NTU.",
+      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs in NTU.",
     ],
     stack: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
     cover: {
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     summary:
       "An AI chatbot that answers frequently asked questions about FutureClassroom.",
     details: [
-      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs at NTU.",
+      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs in NTU.",
     ],
     stack: ["Python", "TypeScript", "React", "Vite", "Tailwind CSS"],
     cover: {
