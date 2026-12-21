@@ -2,9 +2,9 @@ export default function Post() {
   return (
     <>
       <p>
-        Hi! 我是 Sally Chen 陳郁婷，目前在 Microsoft Innovation Hub
-        擔任技術助理實習生 (TAI)，這篇文章會跟大家分享我在微軟的實習經驗與面試紀錄
-        🙌
+        Hi! 我是 Sally Chen 陳郁婷，目前在 Microsoft Innovation Hub 擔任
+        Technical Architect
+        Intern，這篇文章會跟大家分享我在微軟的實習經驗與面試紀錄 🙌
       </p>
       <aside>
         以下內容純屬個人心得分享，不代表微軟創新中心或台灣微軟未來生涯體驗計劃的立場。
@@ -88,8 +88,8 @@ export default function Post() {
       </p>
       <p>
         BTW 過去這個部門的名稱是 Microsoft Technology Center
-        (MTC)，在去年正式改名為 Microsoft Innovation Hub，如果你有在網路上看到關於
-        MTC 的分享也是在講同一個部門喔～
+        (MTC)，在去年正式改名為 Microsoft Innovation
+        Hub，如果你有在網路上看到關於 MTC 的分享也是在講同一個部門喔～
       </p>
 
       <h2>工作內容</h2>
@@ -101,9 +101,9 @@ export default function Post() {
         Research 性質，例如我曾經為中研院的客戶研究如何在 Azure
         上微調及部署小語言模型 Small Language
         Model，並提出各種方法間的比較，最後教導客戶使用這些方法；又或者偏向
-        Development 性質，例如我曾接觸過 Multi-agent 系統設計與開發，利用 AutoGen
-        與 Azure 為公部門設計智慧化政務系統，除此之外，也曾開發過與 Copilot 和
-        Graph API 結合的 Teams
+        Development 性質，例如我曾接觸過 Multi-agent 系統設計與開發，利用
+        AutoGen 與 Azure 為公部門設計智慧化政務系統，除此之外，也曾開發過與
+        Copilot 和 Graph API 結合的 Teams
         聊天機器人等。但不論是什麼性質的專案，我這一年幾乎都圍繞在跟 AI 和 Azure
         相關的主題上。
       </p>
