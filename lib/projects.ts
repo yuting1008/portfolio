@@ -121,6 +121,14 @@ export const projects: Project[] = [
     section: "side-quest",
     summary:
       "A gamified web app that helps family and friends of Deaf people learn American Sign Language (ASL).",
+    details: ["Built during Cal Hacks 13.0."],
+    stack: ["Python", "TypeScript", "React", "SpacetimeDB"],
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/yuting1008/cosign",
+      },
+    ],
     palette: {
       base: "#4b9e86",
       blobs: [
@@ -138,6 +146,8 @@ export const projects: Project[] = [
     section: "side-quest",
     summary:
       "CoachCue lets a soccer coach speak feedback into earbuds during practice, ties each remark to the moment on video, and turns it into a coach-approved note and assignment for every player.",
+    details: ["Built during UC Berkeley CS160."],
+    stack: ["Swift"],
     cover: {
       src: "/covers/coachcue.gif",
       still: "/covers/coachcue-still.png",
