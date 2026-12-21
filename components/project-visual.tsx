@@ -1,4 +1,5 @@
 import { Lock } from "lucide-react";
+import CoverMedia from "@/components/cover-media";
 import type { Project } from "@/lib/projects";
 
 function meshGradient({ blobs }: Project["palette"]) {
@@ -10,6 +11,12 @@ function meshGradient({ blobs }: Project["palette"]) {
     .join(", ");
 }
 
+const frame =
+  "relative isolate aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/9]";
+
+const drift =
+  "transition-transform duration-[1200ms] ease-out motion-safe:group-hover:translate-x-[3%] motion-safe:group-hover:-translate-y-[2%]";
+
 export default function ProjectVisual({
   project,
   showTitle = true,
@@ -17,14 +24,22 @@ export default function ProjectVisual({
   project: Project;
   showTitle?: boolean;
 }) {
+  if (project.cover) {
+    return (
+      <div className={`${frame} bg-hairline`}>
+        <CoverMedia cover={project.cover} />
+      </div>
+    );
+  }
+
   return (
     <div
-      className="grain relative isolate aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/9]"
+      className={`grain ${frame}`}
       style={{ backgroundColor: project.palette.base }}
     >
       <div
         aria-hidden
-        className={`absolute -inset-[8%] transition-transform duration-[1200ms] ease-out motion-safe:group-hover:translate-x-[3%] motion-safe:group-hover:-translate-y-[2%] motion-safe:group-hover:scale-105 ${
+        className={`absolute -inset-[8%] ${drift} ${
           project.confidential ? "blur-2xl" : ""
         }`}
         style={{ backgroundImage: meshGradient(project.palette) }}

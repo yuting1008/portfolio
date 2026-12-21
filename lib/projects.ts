@@ -14,6 +14,7 @@ export type Project = {
   stack?: string[];
   links?: { label: string; href: string }[];
   confidential?: boolean;
+  cover?: { src: string; alt: string; still?: string };
   palette: Palette;
 };
 
@@ -95,6 +96,11 @@ export const projects: Project[] = [
         href: "https://github.com/yuting1008/MSFT-Expert-Finder",
       },
     ],
+    cover: {
+      src: "/covers/expert-finder-flow.mp4",
+      still: "/covers/expert-finder-teams.webp",
+      alt: "Expert Finder in Microsoft Teams on a laptop, showing a search for Azure and the matching expert card",
+    },
     palette: {
       base: "#dc8a55",
       blobs: [
@@ -129,6 +135,11 @@ export const projects: Project[] = [
     section: "side-quest",
     summary:
       "CoachCue lets a soccer coach speak feedback into earbuds during practice, ties each remark to the moment on video, and turns it into a coach-approved note and assignment for every player.",
+    cover: {
+      src: "/covers/coachcue.gif",
+      still: "/covers/coachcue-still.png",
+      alt: "CoachCue on an iPhone, showing the Riverside FC U14 Girls home screen with sessions awaiting review, processing and upcoming",
+    },
     palette: {
       base: "#c9576e",
       blobs: [

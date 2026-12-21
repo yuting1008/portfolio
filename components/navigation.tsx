@@ -9,11 +9,11 @@ const links = [
   { href: "/side-quest", title: "Side Quest", match: ["/side-quest"] },
 ];
 
-export default function Navigation() {
+export default function Navigation({ className }: { className?: string }) {
   const section = `/${usePathname().split("/")[1]}`;
 
   return (
-    <nav className="mb-10 md:sticky md:top-40 md:mb-0 md:self-start">
+    <nav className={className}>
       <ul className="flex gap-5 text-[15px] md:flex-col md:gap-2">
         {links.map((link) => {
           const active = link.match.includes(section);

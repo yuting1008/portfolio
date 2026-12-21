@@ -38,18 +38,22 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <header className="sticky top-0 z-40 bg-paper/70 backdrop-blur-md backdrop-saturate-150">
-            <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 md:px-8 md:py-6">
-              <Link
-                href="/"
-                className="text-[15px] text-muted transition-colors hover:text-ink"
-              >
-                Sally Chen
-              </Link>
-              <ThemeToggle />
+            <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
+              <div className="flex items-center justify-between py-5 md:py-6">
+                <Link
+                  href="/"
+                  aria-label="Sally Chen, home"
+                  className="grain relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#5fd0c0_0%,#3352d6_55%,#8a5cf0_100%)] font-display text-[12px] text-white transition-[filter] hover:brightness-110"
+                >
+                  <span className="relative z-10">SC</span>
+                </Link>
+                <ThemeToggle />
+              </div>
+              <Navigation className="pb-4 md:hidden" />
             </div>
           </header>
-          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 pt-4 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 md:pt-20 lg:grid-cols-[220px_minmax(0,1fr)]">
-            <Navigation />
+          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 pt-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 md:pt-20 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <Navigation className="hidden md:sticky md:top-40 md:block md:self-start" />
             <main className="min-w-0 pb-24">{children}</main>
           </div>
           <CursorLabel />
