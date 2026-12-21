@@ -47,8 +47,9 @@ export default function Page() {
   return (
     <div className="max-w-[560px]">
       <div className="flex flex-col gap-4 text-[16px] leading-relaxed text-muted">
+        <p>I&apos;m Sally Chen.</p>
         <p>
-          I&apos;m Sally Chen. Born and raised in{" "}
+          Born and raised in{" "}
           <span
             data-cursor-label="22.6273° N, 120.3014° E"
             className={placeStyle}
