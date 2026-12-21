@@ -1,64 +1,39 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { ModeToggle } from "@/components/mode-toggle";
 
 const links = [
-  {
-    path: "/",
-    title: "About",
-  },
-  {
-    path: "/project",
-    title: "Project",
-  },
-  {
-    path: "/blog",
-    title: "Blog",
-  },
-  {
-    path: "/list-100",
-    title: "List 100",
-  },
-] as const;
+  { href: "/", title: "About", match: ["/"] },
+  { href: "/work", title: "Work", match: ["/work"] },
+  { href: "/blog", title: "Blog", match: ["/blog"] },
+  { href: "/side-quest", title: "Side Quest", match: ["/side-quest"] },
+];
 
-export default function Navigation() {
-  const pathname = `/${usePathname().split("/")[1]}`;
+export default function Navigation({ className }: { className?: string }) {
+  const section = `/${usePathname().split("/")[1]}`;
 
   return (
-    <header className="md:mt-6">
-      <nav className="mx-auto flex max-w-[700px] items-center justify-between gap-3 px-4 py-3 md:px-6">
-        <div className="flex gap-1">
-          {links.map((link) => (
-            <Link
-              key={link.path}
-              href={link.path}
-              className={`${
-                pathname === link.path
-                  ? "text-stone-950 dark:text-neutral-50"
-                  : "text-gray-400 dark:text-gray-500"
-              } relative rounded-lg px-3 py-1.5 text-sm hover:text-stone-950 dark:hover:text-neutral-50 transition-colors`}
-              style={{
-                WebkitTapHighlightColor: "transparent",
-              }}
-            >
-              {pathname === link.path && (
-                <motion.span
-                  layoutId="bubble"
-                  className="absolute inset-0 -z-10 rounded-lg bg-gray-100 dark:bg-neutral-800"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
-              )}
-              {link.title}
-            </Link>
-          ))}
-        </div>
-
-        <div className="flex h-8 w-8 items-center justify-center">
-          <ModeToggle />
-        </div>
-      </nav>
-    </header>
+    <nav className={className}>
+      <ul className="flex gap-5 text-[15px] md:flex-col md:gap-2">
+        {links.map((link) => {
+          const active = link.match.includes(section);
+          return (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative transition-colors ${
+                  active
+                    ? "text-accent md:before:absolute md:before:top-1/2 md:before:-left-3 md:before:size-1 md:before:-translate-y-1/2 md:before:bg-accent"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {link.title}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
