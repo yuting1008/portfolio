@@ -1,6 +1,9 @@
 import { CopyEmail } from "@/components/copy-email";
 import { education, experience, type Entry } from "@/lib/experience";
 
+const placeStyle =
+  "underline decoration-hairline decoration-dotted underline-offset-4";
+
 const linkStyle =
   "text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent";
 
@@ -18,6 +21,7 @@ function Timeline({ title, entries }: { title: string; entries: Entry[] }) {
               <a
                 href={entry.url}
                 target="_blank"
+                data-cursor-label="Visit"
                 rel="noopener noreferrer"
                 className="text-ink underline decoration-transparent underline-offset-4 transition-colors hover:decoration-accent"
               >
@@ -44,9 +48,28 @@ export default function Page() {
     <div className="max-w-[560px]">
       <div className="flex flex-col gap-4 text-[16px] leading-relaxed text-muted">
         <p>
-          I&apos;m Sally Chen. Born and raised in Kaohsiung, Taiwan. Based in
-          Berkeley, CA, USA.
+          Born and raised in{" "}
+          <span
+            data-cursor-label="22.6273° N, 120.3014° E"
+            className={placeStyle}
+          >
+            Kaohsiung, Taiwan
+          </span>
+          . Based in{" "}
+          <span
+            data-cursor-label="37.8716° N, 122.2727° W"
+            className={placeStyle}
+          >
+            Berkeley, CA, USA
+          </span>
+          .
         </p>
+        <p>
+          I&apos;m a software engineer interested in full-stack development, AI
+          engineering, and visual design. Outside of work, you can find me at
+          the gym, in a dance class, or in the kitchen.
+        </p>
+        <p>Open to full-time roles starting June 2027.</p>
       </div>
 
       <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
@@ -64,6 +87,7 @@ export default function Page() {
           <a
             href="https://www.linkedin.com/in/yu-ting-sally-chen-8b237b251/"
             target="_blank"
+            data-cursor-label="Visit"
             rel="noopener noreferrer"
             className={linkStyle}
           >
@@ -74,6 +98,7 @@ export default function Page() {
           <a
             href="https://github.com/yuting1008"
             target="_blank"
+            data-cursor-label="Visit"
             rel="noopener noreferrer"
             className={linkStyle}
           >

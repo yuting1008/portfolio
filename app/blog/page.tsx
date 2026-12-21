@@ -12,6 +12,7 @@ export default function Page() {
             <a
               href={note.href}
               target="_blank"
+              data-cursor-label="Visit"
               rel="noopener noreferrer"
               className="group grid gap-1 py-5 sm:grid-cols-[120px_1fr] sm:gap-6"
             >

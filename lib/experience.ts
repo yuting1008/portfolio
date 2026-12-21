@@ -28,7 +28,7 @@ export const experience: Entry[] = [
     end: "Jun 2025",
     place: "Microsoft",
     role: "Technical Architect Intern",
-    url: "https://www.microsoft.com/",
+    url: "https://www.microsoft.com/en-us/hub",
   },
   {
     start: "Feb 2024",

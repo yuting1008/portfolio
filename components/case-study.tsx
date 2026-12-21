@@ -59,6 +59,7 @@ export default function CaseStudy({
                 <a
                   href={link.href}
                   target="_blank"
+                  data-cursor-label="Visit"
                   rel="noopener noreferrer"
                   className="underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent"
                 >
