@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = findProject("work", (await params).slug);
-  return { title: project ? `${project.title} | Sally Chen` : "Sally Chen" };
+  return { title: project ? `Sally Chen | ${project.title}` : "Sally Chen" };
 }
 
 export default async function Page({ params }: Props) {

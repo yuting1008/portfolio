@@ -29,7 +29,7 @@ export default function PostVersions({
       version={current}
       footer={children}
       header={
-        <header className="mb-10 max-w-[680px] md:mb-12">
+        <header className="mb-10 max-w-[820px] md:mb-12">
           <h1
             lang={version.lang}
             className="text-[clamp(1.5rem,3.2vw,2rem)] leading-snug font-semibold tracking-[-0.01em] text-balance"

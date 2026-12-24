@@ -1,3 +1,5 @@
+import CosignFlow from "@/content/projects/cosign-flow";
+
 export default function Cosign() {
   return (
     <>
@@ -28,10 +30,11 @@ export default function Cosign() {
       </ul>
 
       <h2>How it works</h2>
+      <CosignFlow />
       <ol>
         <li>
           You watch a short clip of a Deaf signer, then sign the word back to
-          your webcam. There are 23 signs across four lessons.
+          your webcam.
         </li>
         <li>
           <a
@@ -42,17 +45,18 @@ export default function Cosign() {
           >
             MediaPipe
           </a>{" "}
-          tracks your face, hands and body in the browser. Only the coordinates
-          are sent to the backend, never the video.
+          tracks your face, hands and body. The coordinates will be sent to the
+          backend.
         </li>
         <li>
           A pretrained model compares your attempt with the 250 signs it knows.
-          It counts only if the right sign is the top guess, with at least 40%
-          confidence and a 10-point lead over the next one.
+          It counts only if the right sign is the top guess with at least 40%
+          confidence, and it beats the second-highest score by at least 10
+          percentage points.
         </li>
         <li>
-          If your hands or face are out of view, the app tells you what to fix
-          instead of marking you wrong.
+          If your hands or face are out of view, the app will tell you how to
+          fix.
         </li>
       </ol>
 

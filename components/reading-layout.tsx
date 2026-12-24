@@ -53,7 +53,7 @@ export default function ReadingLayout({
         <div
           ref={bodyRef}
           lang={lang}
-          className="post max-w-[680px] [&>h2:first-child]:mt-0!"
+          className="post max-w-[820px] [&>h2:first-child]:mt-0!"
         >
           {children}
         </div>

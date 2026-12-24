@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notes } from "@/lib/notes";
 
-export const metadata: Metadata = { title: "Blog | Sally Chen" };
+export const metadata: Metadata = { title: "Sally Chen | Blog" };
 
 export default function Page() {
   return (

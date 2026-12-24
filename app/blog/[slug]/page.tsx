@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const note = findNote((await params).slug);
   if (!note) return { title: "Sally Chen" };
-  return { title: `${note.versions[0].title} | Sally Chen` };
+  return { title: `Sally Chen | ${note.versions[0].title}` };
 }
 
 export default async function Page({ params }: Props) {
@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
       }))}
     >
       {note.original && (
-        <p className="mt-14 max-w-[680px] border-t border-hairline pt-6 text-[14px] text-muted">
+        <p className="mt-14 max-w-[820px] border-t border-hairline pt-6 text-[14px] text-muted">
           Originally published in {note.original.language} on{" "}
           <a
             href={note.original.href}
