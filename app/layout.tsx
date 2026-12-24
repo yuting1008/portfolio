@@ -51,9 +51,11 @@ export default function RootLayout({
               <Navigation className="pb-4 md:hidden" />
             </div>
           </header>
-          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 pt-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 md:pt-20 lg:grid-cols-[220px_minmax(0,1fr)]">
-            <Navigation className="hidden md:sticky md:top-40 md:block md:self-start" />
-            <main className="min-w-0 pb-24">{children}</main>
+          <div className="group/page mx-auto grid w-full max-w-[1400px] grid-cols-1 px-5 pt-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-x-12 md:px-8 md:pt-20 lg:grid-cols-[220px_minmax(0,1fr)]">
+            <Navigation className="hidden md:sticky md:top-40 md:block md:self-start md:group-has-[[data-reading]]/page:hidden" />
+            <main className="min-w-0 pb-24 md:group-has-[[data-reading]]/page:col-span-full">
+              {children}
+            </main>
           </div>
           <CursorLabel />
         </ThemeProvider>

@@ -20,34 +20,30 @@ export default async function Page({ params }: Props) {
   if (!note) notFound();
 
   return (
-    <article>
-      <PostVersions
-        date={note.date}
-        versions={note.versions.map(
-          ({ lang, switchLabel, title, Content }) => ({
-            lang,
-            switchLabel,
-            title,
-            body: <Content />,
-          }),
-        )}
-      >
-        {note.original && (
-          <p className="mt-14 max-w-[680px] border-t border-hairline pt-6 text-[14px] text-muted">
-            Originally published in {note.original.language} on{" "}
-            <a
-              href={note.original.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor-label="Visit"
-              className="text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent"
-            >
-              {note.original.publisher}
-            </a>{" "}
-            on Medium.
-          </p>
-        )}
-      </PostVersions>
-    </article>
+    <PostVersions
+      date={note.date}
+      versions={note.versions.map(({ lang, switchLabel, title, Content }) => ({
+        lang,
+        switchLabel,
+        title,
+        body: <Content />,
+      }))}
+    >
+      {note.original && (
+        <p className="mt-14 max-w-[680px] border-t border-hairline pt-6 text-[14px] text-muted">
+          Originally published in {note.original.language} on{" "}
+          <a
+            href={note.original.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor-label="Visit"
+            className="text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            {note.original.publisher}
+          </a>{" "}
+          on Medium.
+        </p>
+      )}
+    </PostVersions>
   );
 }

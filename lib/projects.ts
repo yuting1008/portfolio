@@ -1,3 +1,6 @@
+import type { ComponentType } from "react";
+import Cosign from "@/content/projects/cosign";
+
 export type Palette = {
   base: string;
   blobs: { color: string; at: string }[];
@@ -8,12 +11,16 @@ export type Project = {
   title: string;
   label: string;
   year?: string;
+  context?: { term: string; value: string };
+  role?: string;
+  timeline?: string;
   section: "work" | "side-quest";
   summary: string;
   details?: string[];
-  stack?: string[];
+  stack?: (string | { label: string; href: string })[];
   links?: { label: string; href: string }[];
   confidential?: boolean;
+  Content?: ComponentType;
   cover?: { src: string; alt: string; still?: string };
   palette: Palette;
 };
@@ -24,13 +31,13 @@ export const projects: Project[] = [
     title: "FutureClassroom",
     label: "Internship",
     year: "2026",
+    context: { term: "Institution", value: "National Taiwan University" },
+    role: "Full-stack developer",
+    timeline: "Feb 2026 - Oct 2026",
     section: "work",
     summary:
-      "A course analysis dashboard at National Taiwan University that presents AI analysis results to students and professors.",
-    details: [
-      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs in NTU.",
-    ],
-    stack: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+      "A course analysis dashboard that presents AI analysis results to students and professors.",
+    stack: ["C#", "TypeScript", "React", "Next.js"],
     cover: {
       src: "/covers/futureclassroom-dashboard.mp4",
       still: "/covers/futureclassroom-dashboard-still.jpg",
@@ -50,13 +57,13 @@ export const projects: Project[] = [
     title: "FutureClassroom AI Chatbot",
     label: "Internship",
     year: "2026",
+    context: { term: "Institution", value: "National Taiwan University" },
+    role: "Full-stack developer",
+    timeline: "Dec 2026 - Present",
     section: "work",
     summary:
       "An AI chatbot that answers frequently asked questions about FutureClassroom.",
-    details: [
-      "Built during my internship at Computer and Information Management Division, Office of Academic Affairs in NTU.",
-    ],
-    stack: ["Python", "TypeScript", "React", "Vite", "Tailwind CSS"],
+    stack: ["Python", "TypeScript", "React", "Vite"],
     cover: {
       src: "/covers/futureclassroom-chatbot-chat.mp4",
       still: "/covers/futureclassroom-chatbot-chat-still.jpg",
@@ -93,14 +100,27 @@ export const projects: Project[] = [
     title: "Expert Finder",
     label: "Internship",
     year: "2025",
+    context: { term: "Company", value: "Microsoft" },
+    role: "Software engineer",
+    timeline: "Sep 2025 - Dec 2025",
     section: "work",
     summary:
-      "A Microsoft Teams message extension for Copilot that lets people find experts by skills, location and availability through Microsoft Graph.",
-    details: ["Built during my internship at Microsoft."],
-    stack: ["Azure", "JavaScript", "Teams Toolkit", "Graph API"],
+      "A Microsoft Teams message extension integrated with Copilot that helps people find internal experts.",
+    stack: [
+      "JavaScript",
+      "Azure",
+      {
+        label: "Teams Toolkit",
+        href: "https://github.com/OfficeDev/microsoft-365-agents-toolkit",
+      },
+      {
+        label: "Graph API",
+        href: "https://learn.microsoft.com/en-us/graph/overview",
+      },
+    ],
     links: [
       {
-        label: "Source on GitHub",
+        label: "Source code",
         href: "https://github.com/yuting1008/MSFT-Expert-Finder",
       },
     ],
@@ -123,17 +143,24 @@ export const projects: Project[] = [
     title: "Cosign",
     label: "Hackathon Project",
     year: "2026",
+    context: { term: "Event", value: "Cal Hacks 13.0" },
+    role: "Full-stack developer",
+    timeline: "October 2026",
     section: "side-quest",
     summary:
       "A gamified web app that helps family and friends of Deaf people learn American Sign Language (ASL).",
-    details: ["Built during Cal Hacks 13.0."],
-    stack: ["Python", "TypeScript", "React", "SpacetimeDB"],
+    stack: ["Python", "TypeScript", "FastAPI", "React", "SpacetimeDB"],
     links: [
       {
-        label: "Source on GitHub",
+        label: "Live demo",
+        href: "https://cosign-learning.vercel.app",
+      },
+      {
+        label: "Source code",
         href: "https://github.com/yuting1008/cosign",
       },
     ],
+    Content: Cosign,
     cover: {
       src: "/covers/cosign-learn-centered.png",
       alt: "Cosign in a browser, showing the Learn page with a First words lesson to continue and lessons for Family and Mealtime",
@@ -152,11 +179,13 @@ export const projects: Project[] = [
     title: "CoachCue",
     label: "Course Project",
     year: "2026",
+    context: { term: "Course", value: "UC Berkeley CS 160" },
+    role: "Mobile developer",
+    timeline: "Oct 2026 - Dec 2026",
     section: "side-quest",
     summary:
-      "CoachCue lets a soccer coach speak feedback into earbuds during practice, ties each remark to the moment on video, and turns it into a coach-approved note and assignment for every player.",
-    details: ["Built during UC Berkeley CS160."],
-    stack: ["Swift"],
+      "An iOS app that turns a soccer coach's spoken feedback into notes and assignments for each player.",
+    stack: ["Swift", "Xcode"],
     cover: {
       src: "/covers/coachcue.gif",
       still: "/covers/coachcue-still.png",

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
+import ReadingLayout from "@/components/reading-layout";
 
 type Version = {
   lang: string;
@@ -9,7 +9,6 @@ type Version = {
   title: string;
   body: ReactNode;
 };
-type Heading = { id: string; text: string };
 
 export default function PostVersions({
   date,
@@ -22,78 +21,15 @@ export default function PostVersions({
 }) {
   const [current, setCurrent] = useState(0);
   const version = versions[current];
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const [headings, setHeadings] = useState<Heading[]>([]);
-  const [activeId, setActiveId] = useState<string>();
-
-  useEffect(() => {
-    const elements = Array.from(bodyRef.current?.querySelectorAll("h2") ?? []);
-    elements.forEach((element, index) => {
-      element.id = `section-${index + 1}`;
-    });
-    setHeadings(
-      elements.map((element) => ({
-        id: element.id,
-        text: element.textContent ?? "",
-      })),
-    );
-
-    const update = () => {
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2;
-      const passed = elements.filter(
-        (element) => element.getBoundingClientRect().top <= 200,
-      );
-      const active = atBottom ? elements.at(-1) : passed.at(-1);
-      setActiveId(active?.id);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [current]);
-
-  const contents = (className: string, sticky: boolean) =>
-    headings.length > 0 && (
-      <nav aria-label="Contents" lang={version.lang} className={className}>
-        <ul className="space-y-2 text-[14px] leading-snug">
-          {headings.map((heading) => {
-            const active = sticky && heading.id === activeId;
-            return (
-              <li key={heading.id}>
-                <a
-                  href={`#${heading.id}`}
-                  aria-current={active ? "location" : undefined}
-                  className={`relative transition-colors ${
-                    active
-                      ? "text-accent before:absolute before:top-[0.6em] before:-left-3 before:size-1 before:bg-accent"
-                      : "text-muted hover:text-ink"
-                  }`}
-                >
-                  {heading.text}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    );
 
   return (
-    <div className="xl:grid xl:grid-cols-[minmax(0,680px)_200px] xl:gap-16">
-      <div className="min-w-0">
-        <Link
-          href="/blog"
-          className="text-[14px] text-muted transition-colors hover:text-ink"
-        >
-          Back to Blog
-        </Link>
-
-        <header className="mt-8 mb-10 max-w-[680px] md:mb-12">
+    <ReadingLayout
+      back={{ href: "/blog", label: "Blog" }}
+      lang={version.lang}
+      version={current}
+      footer={children}
+      header={
+        <header className="mb-10 max-w-[680px] md:mb-12">
           <h1
             lang={version.lang}
             className="text-[clamp(1.5rem,3.2vw,2rem)] leading-snug font-semibold tracking-[-0.01em] text-balance"
@@ -119,22 +55,9 @@ export default function PostVersions({
             )}
           </div>
         </header>
-
-        {contents(
-          "mb-10 max-w-[680px] border-l border-hairline pl-4 xl:hidden",
-          false,
-        )}
-
-        <div ref={bodyRef} lang={version.lang} className="post">
-          {version.body}
-        </div>
-
-        {children}
-      </div>
-
-      <div className="hidden xl:block">
-        {contents("sticky top-40 pl-3", true)}
-      </div>
-    </div>
+      }
+    >
+      {version.body}
+    </ReadingLayout>
   );
 }
