@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import CoachCue from "@/content/projects/coachcue";
 import Cosign from "@/content/projects/cosign";
 
 export type Palette = {
@@ -185,6 +186,7 @@ export const projects: Project[] = [
     section: "side-quest",
     summary:
       "An iOS app that turns a soccer coach's spoken feedback into notes and assignments for each player.",
+    Content: CoachCue,
     stack: ["Swift", "Xcode"],
     cover: {
       src: "/covers/coachcue.gif",
